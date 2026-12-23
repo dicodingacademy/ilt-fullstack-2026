@@ -1,59 +1,153 @@
-# ILT Full Stack 2026
-
-Repository ini dikhususkan untuk para instruktur ILT. Lakukanlah fork jika ingin melakukan perubahan kode dan memberikannya ke para siswa.
+# ILT-2 JavaScript Essentials
 
 ## Pengantar
 
-Selamat datang di ILT Hands-on Deck!
+ILT 2 mengangkat materi dasar JavaScript, module, unit test, dan TypeScript. Studi kasusnya melanjutkan Calm Playlist dari ILT 1. Tampilannya sudah dibuat, sekarang kita menyusun logikanya.
 
-Repository ini menyimpan seluruh kebutuhan Hands-on demo dalam sesi ILT. Studi kasus yang diangkat dalam Hands-on demo adalah **Calm Headphones**. Ia adalah aplikasi yang menyediakan layanan untuk meningkatkan produktivitas dan fokus dalam bermeditasi.
+Hands-on kali ini berjalan di terminal menggunakan Node.js. Logika yang dibuat adalah sebagai berikut.
 
-Topik Calm Headphones akan selalu digunakan dari satu ILT ke ILT berikutnya. Oleh karena itu, kami pisahkan kemajuan aplikasi dalam branch terpisah.
+1. Menghitung total durasi lagu.
+2. Mengubah detik menjadi format menit dan detik.
+3. Memilih lagu berdasarkan author.
+4. Menguji function dengan unit test.
 
-## Daftar ILT
+### Prerequisite Tools
 
-Berikut adalah daftar topik hands-on yang akan diangkat per ILT.
+- Visual Studio Code atau IBM Bob
+- Node.js versi 22.18 atau lebih baru
 
-### ILT-1 Buat Website Pertamamu
+## Petunjuk
 
-Pengembangan Calm Headphones Landing Page menggunakan HTML dan CSS. Pengembangan layout-nya yang responsif akan melibatkan Flexible Box Layout atau flexbox.
+Branch repository ini mengandung dua direktori yang bersifat starter dan solution project. Sebagai pembuka sesi hands-on demo, instruktur dipersilakan untuk memanfaatkan project dalam direktori `starter`.
 
-Berikut gambaran hasil akhirnya.
+Pada direktori `starter`, berkas `package.json` dan data lagu telah disediakan. Instruktur cukup melengkapi bagian bertanda `TODO` dengan urutan berikut.
 
-Anda bisa klik [link ini](https://github.com/dicodingacademy/ilt-febe-2024/tree/01-html-css) untuk menuju ke branch terkait.
+1. Membuka data lagu dengan default export pada `src/data.js`.
+2. Membuat function durasi pada `src/duration.js`.
+3. Membuat function filter pada `src/filter.js`.
+4. Menjalankan semuanya dari `src/main.js`.
+5. Menulis unit test pada `test/duration.test.js`.
 
-### ILT-2 Membuat Websitemu Lebih Interaktif
+Langkah 1 sampai 5 tidak memerlukan `npm install`.
 
-Dalam tahap ini, aplikasi Calm Headphones menjadi interatif dengan menambahkan JavaScript dan DOM manipulation di dalamnya.
+## Struktur Proyek
 
-Berikut gambaran hasil akhirnya.
+```
+starter/
+├── package.json
+├── tsconfig.json
+├── src/
+│   ├── data.js           menyimpan data lagu
+│   ├── duration.js       berisi function untuk durasi
+│   ├── filter.js         berisi function untuk memilih lagu
+│   └── main.js           menjalankan program
+└── test/
+    └── duration.test.js  menguji function durasi
+```
 
-Anda bisa klik [link ini](https://github.com/dicodingacademy/ilt-febe-2024/tree/02-dom-manipulation-event) untuk menuju ke branch terkait.
+Direktori `solution` memiliki tambahan `src/duration.ts` sebagai contoh versi TypeScript.
 
-### ILT-3 Berkomunikasi dengan RESTful API
+## Hasil Akhir Proyek
 
-ILT ini mengangkat topik Asynchronous JavaScript Request atau AJAX. Aplikasi Calm Headphones akan dihubungkan dengan server untuk mendapatkan data dari web server.
+Jalankan program dengan perintah berikut.
 
-Berikut gambaran hasil akhirnya.
+```shell
+$ node src/main.js
+Total durasi: 22:34
+Lagu dari Patrick A:
+- Lofi Orchestra (4:22)
+- For a Dream (3:49)
+- Summer Rain (5:05)
+```
 
-Anda bisa klik [link ini](https://github.com/dicodingacademy/ilt-febe-2024/tree/03-async-javascript-request) untuk menuju ke branch terkait.
+Jalankan unit test dengan perintah berikut.
 
-### ILT-4 Selangkah Lebih Maju dengan PWA
+```shell
+$ node --test
+✔ formatDuration mengubah 305 detik menjadi 5:05
+✔ formatDuration mengubah 600 detik menjadi 10:00
+✔ calculateTotalDuration menjumlahkan semua lagu
+ℹ pass 3
+ℹ fail 0
+```
 
-Untuk meningkatkan pengalaman pengguna, aplikasi Calm Headphones akan menerapkan Progressive Web App (PWA).
+## Data Lagu
 
-Berikut gambaran hasil akhirnya.
+Judul dan author sama dengan ILT 1. Durasinya disimpan dalam satuan detik.
 
-Anda bisa klik [link ini](https://github.com/dicodingacademy/ilt-febe-2024/tree/04-progressive-web-app) untuk menuju ke branch terkait.
+| Judul | Author | Durasi (detik) | Tampilan |
+| --- | --- | --- | --- |
+| Coverless Book | Amir Firouzfard | 264 | 4:24 |
+| Lofi Orchestra | Patrick A | 262 | 4:22 |
+| For a Dream | Patrick A | 229 | 3:49 |
+| Good Night | FASSound | 147 | 2:27 |
+| Summer Rain | Patrick A | 305 | 5:05 |
+| Lofi Study | FASSound | 147 | 2:27 |
 
-### ILT-5 Menguji Aplikasi Web
+## Menemukan Bug dengan Unit Test
 
-Potensi bug dan error bisa saja terjadi pada aplikasi apa pun. Oleh karena itu, pengujian aplikasi perlu dilaksanakan dalam tahap pengembangannya. Ada beberapa metode pengujian dan Calm Headphones akan menggunakan cara otomatis atau **Automated Testing**.
+Tulis `formatDuration` versi berikut terlebih dahulu. Versi ini sengaja mengandung bug agar siswa melihat manfaat unit test.
 
-Berikut gambaran hasil akhirnya.
+```js
+export function formatDuration(duration) {
+  const minutes = Math.floor(duration / 60);
+  const seconds = duration % 60;
 
-Anda bisa klik [link ini](https://github.com/dicodingacademy/ilt-febe-2024/tree/05-automated-testing) untuk menuju ke branch terkait.
+  return `${minutes}:${seconds}`;
+}
+```
 
-### ILT-6 JavaScript untuk Pengembangan di Sisi Server
+Total durasi tetap tampil benar, yaitu `22:34`. Namun, durasi Summer Rain tampil sebagai `5:5` dan dua unit test gagal.
 
-......
+```shell
+'5:5' !== '5:05'
+'10:0' !== '10:00'
+```
+
+Perbaiki dengan `padStart`, lalu jalankan `node --test` lagi sampai semua test lulus.
+
+```js
+return `${minutes}:${String(seconds).padStart(2, '0')}`;
+```
+
+## Versi TypeScript (Opsional)
+
+1. Jalankan `npm install` untuk memasang TypeScript.
+2. Salin `src/duration.js` menjadi `src/duration.ts`, lalu tambahkan tipe data.
+3. Panggil `formatDuration('305')` di akhir berkas. Code editor akan menandai error.
+4. Jalankan `npx tsc --noEmit` untuk mengecek tipe data dari terminal.
+
+```shell
+src/duration.ts(21,16): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+```
+
+Nomor baris pada pesan error dapat berbeda, tergantung isi berkas.
+
+## Membuat Proyek dari Folder Kosong
+
+Jika instruktur ingin memulai tanpa `starter`, jalankan `npm init -y`, lalu periksa nilai `type` pada `package.json`. npm versi baru mengisinya dengan `commonjs`. Ganti nilainya menjadi `module` agar `import` dan `export` dapat digunakan.
+
+```json
+{
+  "type": "module"
+}
+```
+
+## Checklist Live Demo
+
+Instruktur dapat memanfaatkan checklist live demo berikut agar sesi hands-on lebih terstruktur.
+
+- [ ] Menyiapkan starter project yang telah disediakan.
+- [ ] Menyusun logika Calm Playlist dengan dasar JavaScript.
+  - [ ] Membuat `formatDuration` dengan `Math.floor` dan `%`.
+  - [ ] Membuat `calculateTotalDuration` dengan `for...of`.
+  - [ ] Membuat `filterMusicsByAuthor` dengan `for...of` dan `if`.
+- [ ] Menghubungkan berkas dengan module.
+  - [ ] Menggunakan default export pada `data.js`.
+  - [ ] Menggunakan named export pada `duration.js` dan `filter.js`.
+  - [ ] Menggunakan `import` pada `main.js`.
+- [ ] Menguji function durasi dengan unit test.
+  - [ ] Menunjukkan dua test yang gagal.
+  - [ ] Memperbaiki `formatDuration` dengan `padStart`.
+  - [ ] Menjalankan test sampai semuanya lulus.
+- [ ] Mencoba versi TypeScript (opsional).

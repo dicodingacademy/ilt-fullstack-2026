@@ -1,0 +1,17 @@
+{
+  "name": "calm-playlist",
+  "version": "1.0.0",
+  "description": "Logika Calm Playlist untuk ILT 2 JavaScript Essentials",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
